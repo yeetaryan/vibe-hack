@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Deep dark indigo/black theme */
+    --background: 230 25% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 30% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 30% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Electric blue primary */
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Muted indigo secondary */
+    --secondary: 230 30% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 20% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Cyan accent */
+    --accent: 190 95% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 30% 20%;
+    --input: 230 30% 15%;
+    --ring: 210 100% 50%;
+
+    --radius: 1rem;
+
+    /* Custom glass variables */
+    --glass-bg: 230 50% 98% / 0.05;
+    --glass-border: 210 100% 98% / 0.1;
+    --glass-glow: 210 100% 60% / 0.15;
+    --glass-blur: 20px;
+
+    /* Gradients */
+    --gradient-bg: linear-gradient(135deg, hsl(230 30% 5%) 0%, hsl(240 35% 8%) 50%, hsl(230 25% 3%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(210 100% 50%) 0%, hsl(190 95% 45%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(210, 100%, 98%, 0.08) 0%, hsla(210, 100%, 98%, 0.02) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(210 40% 98%) 0%, hsl(210 100% 70%) 100%);
+    
+    /* Shadows */
+    --shadow-glass: 0 8px 32px hsla(210, 100%, 50%, 0.1), 0 0 1px hsla(210, 100%, 98%, 0.2);
+    --shadow-glow: 0 0 40px hsla(210, 100%, 50%, 0.3);
+    --shadow-card-hover: 0 20px 60px hsla(210, 100%, 50%, 0.2), 0 0 1px hsla(210, 100%, 98%, 0.3);
+
+    --sidebar-background: 230 25% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 230 30% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 30% 20%;
+    --sidebar-ring: 210 100% 50%;
+  }
+
+  .dark {
+    --background: 230 25% 5%;
+    --foreground: 210 40% 98%;
+    --card: 230 30% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 230 30% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 230 30% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 230 20% 20%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 190 95% 45%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 230 30% 20%;
+    --input: 230 30% 15%;
+    --ring: 210 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass card base - Enhanced Spotify playlist style */
+  .glass-card {
+    @apply relative overflow-hidden;
+    border-radius: 1.5rem;
+    background: linear-gradient(
+      145deg,
+      hsla(210, 100%, 98%, 0.08) 0%,
+      hsla(210, 100%, 98%, 0.03) 50%,
+      hsla(210, 100%, 98%, 0.01) 100%
+    );
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsla(210, 100%, 98%, 0.12);
+    box-shadow: 
+      0 8px 32px hsla(210, 100%, 50%, 0.08),
+      0 0 0 1px hsla(210, 100%, 98%, 0.05) inset,
+      0 32px 64px -32px hsla(0, 0%, 0%, 0.5);
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-500 ease-out cursor-pointer;
+  }
+
+  .glass-card-hover:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: hsla(210, 100%, 70%, 0.25);
+    box-shadow: 
+      0 20px 60px hsla(210, 100%, 50%, 0.15),
+      0 0 0 1px hsla(210, 100%, 98%, 0.1) inset,
+      0 40px 80px -40px hsla(0, 0%, 0%, 0.6),
+      0 0 80px hsla(190, 95%, 45%, 0.1);
+  }
+
+  /* Glass button primary */
+  .glass-button {
+    @apply relative px-8 py-4 font-semibold text-foreground overflow-hidden;
+    border-radius: 1rem;
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-glow);
+    transition: all 0.3s ease;
+  }
+
+  .glass-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px hsla(210, 100%, 50%, 0.5);
+  }
+
+  .glass-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsla(210, 100%, 98%, 0.3) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .glass-button:hover::before {
+    opacity: 1;
+  }
+
+  /* Glass button secondary */
+  .glass-button-secondary {
+    @apply relative px-8 py-4 font-semibold text-foreground overflow-hidden;
+    border-radius: 1rem;
+    background: var(--gradient-glass);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border));
+    transition: all 0.3s ease;
+  }
+
+  .glass-button-secondary:hover {
+    transform: translateY(-2px);
+    border-color: hsl(210 100% 70% / 0.3);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* Glass chip/pill */
+  .glass-pill {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium;
+    border-radius: 9999px;
+    background: linear-gradient(
+      145deg,
+      hsla(210, 100%, 98%, 0.1) 0%,
+      hsla(210, 100%, 98%, 0.03) 100%
+    );
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(210, 100%, 98%, 0.15);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Accent text */
+  .accent-text {
+    color: hsl(var(--accent));
+  }
+
+  /* Spotify-style playlist item - Enhanced */
+  .playlist-item {
+    @apply relative overflow-hidden flex items-center gap-6;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(
+      145deg,
+      hsla(210, 100%, 98%, 0.07) 0%,
+      hsla(210, 100%, 98%, 0.02) 50%,
+      hsla(210, 100%, 98%, 0.01) 100%
+    );
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsla(210, 100%, 98%, 0.1);
+    box-shadow: 
+      0 4px 20px hsla(210, 100%, 50%, 0.05),
+      0 0 0 1px hsla(210, 100%, 98%, 0.03) inset;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .playlist-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      hsla(210, 100%, 50%, 0.05) 0%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .playlist-item:hover {
+    transform: translateY(-4px) translateX(4px);
+    border-color: hsla(210, 100%, 70%, 0.2);
+    box-shadow: 
+      0 12px 40px hsla(210, 100%, 50%, 0.12),
+      0 0 0 1px hsla(210, 100%, 98%, 0.08) inset,
+      0 0 60px hsla(190, 95%, 45%, 0.08);
+  }
+
+  .playlist-item:hover::before {
+    opacity: 1;
+  }
+
+  /* Day badge - Enhanced */
+  .day-badge {
+    @apply flex-shrink-0 flex items-center justify-center font-bold text-xl;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1rem;
+    background: var(--gradient-accent);
+    box-shadow: 
+      0 8px 24px hsla(210, 100%, 50%, 0.3),
+      0 0 0 1px hsla(210, 100%, 98%, 0.1) inset;
+  }
+
+  /* Icon badge */
+  .icon-badge {
+    @apply flex items-center gap-2 px-4 py-2 text-sm;
+    border-radius: 0.75rem;
+    background: linear-gradient(
+      145deg,
+      hsla(210, 100%, 98%, 0.08) 0%,
+      hsla(210, 100%, 98%, 0.02) 100%
+    );
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(210, 100%, 98%, 0.1);
+  }
+
+  /* Noise overlay */
+  .noise-overlay {
+    @apply pointer-events-none fixed inset-0 z-50 opacity-[0.012];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Glow effects */
+  .glow-blue {
+    box-shadow: 0 0 60px hsla(210, 100%, 50%, 0.3);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 60px hsla(190, 95%, 45%, 0.3);
+  }
+
+  /* Scroll animation utility */
+  .scroll-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .scroll-fade-in {
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
